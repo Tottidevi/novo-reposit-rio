@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/images/dashboard.css">
+    <link rel="stylesheet" href="assets/images/css/custom.css">
+    <title>Smart Control - Dashboard</title>
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+
+        <img src="assets/images/logo2dnv.png" alt="Logo Smart Control" width="150" height="150">
+
+        <h1>Dashboard</h1>
+
+<div class="relogio">
+    <span id="saudacao"></span>
+    <span id="hora"></span>
+    <span id="data"></span>
+</div>
+
+<nav class="navbar">
+    <ul class="main-menu">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="cadastro.html">Cadastrar</a></li>
+        <li><a href="index.html">Sair</a></li>
+        <li><a href="#">Ajuda</a></li>
+        <li><a href="#">Informações</a></li>
+
+          <li>
+            <button id="botaoTema" type="button">
+                ☀️ Light Mode
+            </button>
+        </li>
+    </ul>
+</nav>
+    </header>
+
+
+    <!-- Conteudo principal -->
+    <main>
+        <section class="cards">
+
+            <div class="card">
+        
+                <span class="badge online">
+                    <span class="dot"></span>
+                    Ativos
+                </span>
+        
+                <h3>Usuários</h3>
+        
+                <p>32</p>
+        
+            </div>
+        
+            <div class="card">
+        
+                <span class="badge alertas">
+                    <span class="dot"></span>
+                    3 Alertas
+                </span>
+        
+                <h3>Alertas</h3>
+        
+                <p>03</p>
+        
+            </div>
+        
+            <div class="card">
+        
+                <span class="badge online">
+                    <span class="dot"></span>
+                    Online
+                </span>
+        
+                <h3>Sistema</h3>
+        
+                <p>100%</p>
+        
+            </div>
+        
+        </section>
+
+        <h2>Relatório de Acessos Recentes</h2>
+
+        <div class="area-busca">
+            <label for="campoBusca">Buscar usuário:</label>
+
+            <input
+                type="text"
+                id="campoBusca"
+                placeholder="Digite um nome..."
+            >
+        </div>
+
+<table border="1">
+
+            <thead>
+
+                <tr>
+                    <th>Nome</th>
+                    <th>Data</th>
+                    <th>Hora</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Jotinha</td>
+                    <td>23/07/2026</td>
+                    <td>08:15</td>
+                    <td>Ativo</td>
+                </tr>
+
+                <tr>
+                    <td>Mariadb</td>
+                    <td>23/07/2026</td>
+                    <td>09:40</td>
+                    <td>Inativo</td>
+                </tr>
+
+                <tr>
+                    <td>Pedrodfs</td>
+                    <td>23/07/2026</td>
+                    <td>10:25</td>
+                    <td>Ativo</td>
+                </tr>
+
+                <tr>
+                    <td>Ana-conda</td>
+                    <td>24/07/2026</td>
+                    <td>08:05</td>
+                    <td>Ativo</td>
+                </tr>
+
+                <tr>
+                    <td>Carlos maio</td>
+                    <td>24/07/2026</td>
+                    <td>09:20</td>
+                    <td>Passivokkkkj</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <br>
+
+       <div class="accordion">
+
+    <button id="botaoLinks" type="button">
+        Links úteis
+        <span id="iconeLinks">▼</span>
+    </button>
+
+    <nav id="painelLinks" class="links">
+        <ul>
+            <li>
+                <a href="https://pedrotech.com.br/pedrolandia/" target="_blank">
+                    Portal Pedro Landia
+                </a>
+            </li>
+
+            <li>
+                <a href="cadastro.html">
+                    Cadastrar novo usuário
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+</div>
+    </main>
+
+    <hr>
+
+    <!-- Rodasaco -->
+    <footer>
+
+        <h3>Localização</h3>
+
+        <iframe
+            src="https://www.google.com/maps?q=Juiz%20de%20Fora%20MG&output=embed"
+            width="700"
+            height="450"
+            style="border:0;"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+
+        <p>&copy; 2026 - Smart Control</p>
+
+    </footer>
+
+    <script src="assets/images/js/main.js"></script>
+   
+
+</body>
+</html> 

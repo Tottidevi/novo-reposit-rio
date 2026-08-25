@@ -1,0 +1,157 @@
+.area-busca{
+    margin-top  : 20px;
+    text-align : center;
+}
+
+.area-busca label {
+    display : block;
+    margin-bottom : 8px;
+    font-weight : bold;
+}
+
+#campo-busca {
+    width: 80%;
+    max-width: 500px;
+    padding: 12px;
+    border: 1px solid #6d3bb8;
+    border-radius: 8px;
+    background-color: #241633;
+    color: white;
+    outline: none;
+}
+
+#campo-busca:focus {
+    border-color: #6d3bb8;
+    box-shadow: 0 0 5px #6d3bb8;
+}
+
+/* Botão de tema */
+
+#botaoTema {
+    background-color: #6d3bb8;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#botaoTema:hover {
+    background-color: #5a2fa0;
+}
+
+.accordion {
+    margin-top: 20px;
+}
+
+#botaoLinks {
+    width: 100%;
+    padding: 15px;
+
+    border: 1px solid #6d3bb8;
+    border-radius: 10px;
+
+    background-color: #241633;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    transition: 0.3s;
+}
+
+.botaoLinks:hover {
+    background-color: #6d3bb8;
+}
+
+#painelLinks{
+    display: none;
+
+    margin-top: 5px;
+    padding: 15px;
+
+    background-color: #241633;
+
+    border: 1px solid #6d3bb8;
+    border-radius: 10px;
+}
+
+#painelLinks.aberto{
+    display: block;
+}
+
+#painelLinks ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+#painelLinks li {
+    margin: 10px 0; 
+}
+
+body {
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease;
+}
+
+body:not(.dark-theme) {
+    background-color: #f2f2f2;
+    color: #222;
+}
+
+body:not(.dark-theme) header {
+    background-color: #ffffff;
+}
+
+body:not(.dark-theme) main {
+    background-color: #ffffff;
+}
+
+body:not(.dark-theme) h2 {
+    color: #222;
+}
+
+body:not(.dark-theme) td {
+    background-color: #ffffff;
+    color: #222;
+}
+
+body:not(.dark-theme) #campoBusca {
+    background-color: #ffffff;
+    color: #222;
+}
+
+body:not(.dark-theme) #botaoTema {
+    background-color: #ffffff;
+    color: #222;
+}
+
+body:not(.dark-theme) #botaoLinks {
+    background-color: #ffffff;
+    color: #222;
+}
+
+body:not(.dark-theme) #painelLinks {
+    background-color: #ffffff;
+}
+
+header,
+main,
+td,
+#campoBusca,
+#botaoTema,
+#botaoLinks,
+#painelLinks {
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease,
+        border-color 0.4s ease;
+}

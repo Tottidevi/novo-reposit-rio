@@ -2,7 +2,14 @@ const elementoSaudacao = document.querySelector("#saudacao");
 const elementoHora = document.querySelector("#hora");
 const elementoData = document.querySelector("#data");
 
-const nomeVariavel = prompt("Digite seu nome aí:") || "Usuário";
+const usuarioSalvo = localStorage.getItem("usuarioSmartControl");
+
+let nomeVariavel = "Usuário";
+
+if (usuarioSalvo) {
+    const usuario = JSON.parse(usuarioSalvo);
+    nomeVariavel = usuario.nome;
+}
 
 const diasSemana = [
     "Domingo",
@@ -226,3 +233,28 @@ if (typeof $ !== "undefined") {
     });
 
 }
+
+const usuarioSalvo = document.querySelector("#usuarioSalvo");
+
+if (usuarioSalvo) {
+
+    const usuario = JSON.parse(("usuarioSalvo"));
+
+    const nomeUsuario = document.querySelector("#nomeUsuario");
+    const cargoUsuario = document.querySelector("#cargoUsuario");
+    const turnoUsuario = document.querySelector("#turnoUsuario");
+
+    if (nomeUsuario) {
+        nomeUsuario.textContent = usuario.nome;
+    }
+
+    if (cargoUsuario) {
+        cargoUsuario.textContent = usuario.cargo;
+    }
+
+    if (turnoUsuario) {
+        turnoUsuario.textContent = usuario.turno;
+    }
+
+}
+

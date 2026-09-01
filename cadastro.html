@@ -39,7 +39,7 @@
     <!-- Formulário -->
     <main>
 
-        <form action="dashboard.html" method="post">
+       <form id="formCadastro">
 
             <label for="nome">Nome Completo:</label><br>
             <input
@@ -95,11 +95,12 @@
 
              <br><br>
 
-                <label for="senha">Confirmar senha:</label><br>
+            <label for="confirmarSenha">Confirmar senha:</label>
+
             <input
                 type="password"
-                id="senha"
-                name="senha"
+                id="confirmarSenha"
+                name="confirmarSenha"
                 minlength="8"
                 placeholder="Confirme sua senha"
                 required>
@@ -186,7 +187,10 @@
         <p>&copy; 2026 - Smart Control</p>
 
     </footer>
+    
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+        <script src="assets/js/main.js"></script>
 
 </body>
-
 </html> 

@@ -28,19 +28,26 @@ function atualizarRelogio() {
     const minuto = String(agora.getMinutes()).padStart(2, "0");
     const segundo = String(agora.getSeconds()).padStart(2, "0");
 
-    elementoSaudacao.textContent = `Olá, ${nomeVariavel}!`;
+    if (elementoSaudacao) {
+        elementoSaudacao.textContent = `Olá, ${nomeVariavel}!`;
+    }
 
-    elementoHora.textContent =
-        `${hora}:${minuto}:${segundo}`;
+    if (elementoHora) {
+        elementoHora.textContent = `${hora}:${minuto}:${segundo}`;
+    }
 
-    elementoData.textContent =
-        `${diaSemana}, ${dia}/${mes}/${ano}`;
+    if (elementoData) {
+        elementoData.textContent =
+            `${diaSemana}, ${dia}/${mes}/${ano}`;
+    }
 }
 
 atualizarRelogio();
 
 setInterval(atualizarRelogio, 1000);
 
+
+// BUSCA
 const campoBusca = document.querySelector("#campoBusca");
 
 if (campoBusca) {
@@ -53,10 +60,13 @@ if (campoBusca) {
 
         linhas.forEach(function (linha) {
 
-            const nome = linha
-                .querySelector("td")
-                .textContent
-                .toLowerCase();
+            const primeiraCelula = linha.querySelector("td");
+
+            if (!primeiraCelula) {
+                return;
+            }
+
+            const nome = primeiraCelula.textContent.toLowerCase();
 
             if (nome.includes(textoDigitado)) {
                 linha.style.display = "";
@@ -71,6 +81,7 @@ if (campoBusca) {
 }
 
 
+// TEMA
 const botaoTema = document.querySelector("#botaoTema");
 
 if (botaoTema) {
@@ -80,13 +91,9 @@ if (botaoTema) {
         document.body.classList.toggle("dark-theme");
 
         if (document.body.classList.contains("dark-theme")) {
-
             botaoTema.textContent = "☀️ Light Mode";
-
         } else {
-
             botaoTema.textContent = "🌙 Dark Mode";
-
         }
 
     });
@@ -94,6 +101,7 @@ if (botaoTema) {
 }
 
 
+// LINKS
 const botaoLinks = document.querySelector("#botaoLinks");
 const painelLinks = document.querySelector("#painelLinks");
 const iconeLinks = document.querySelector("#iconeLinks");
@@ -106,13 +114,114 @@ if (botaoLinks && painelLinks) {
 
         if (painelLinks.classList.contains("aberto")) {
 
-            iconeLinks.textContent = "▲";
+            if (iconeLinks) {
+                iconeLinks.textContent = "▲";
+            }
 
         } else {
 
-            iconeLinks.textContent = "▼";
+            if (iconeLinks) {
+                iconeLinks.textContent = "▼";
+            }
 
         }
+
+    });
+
+}
+
+
+// cadastro 
+const formCadastro = document.querySelector("#formCadastro");
+
+if (formCadastro) {
+
+    formCadastro.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const nome = document.querySelector("#nome").value;
+        const email = document.querySelector("#email").value;
+        const senha = document.querySelector("#senha").value;
+        const confirmarSenha = document.querySelector("#confirmarSenha").value;
+        const cpf = document.querySelector("#cpf").value;
+        const telefone = document.querySelector("#telefone").value;
+
+        // Validação do e-mail usando regex
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(email)) {
+
+            alert("Digite um e-mail válido!");
+            return;
+
+        }
+
+        // validação de senha
+        if (senha !== confirmarSenha) {
+
+            alert("As senhas não são iguais!");
+            return;
+
+        }
+
+        // validação de CPF usando regex
+        const cpfRegex = /^\d{3}\.\d{3}\.\d{3}-\d{2}$/;
+
+        if (!cpfRegex.test(cpf)) {
+
+            alert("Digite o CPF no formato 000.000.000-00!");
+            return;
+
+        }
+
+        // validação de telefone usando regex
+        const telefoneRegex = /^\(\d{2}\) \d{5}-\d{4}$/;
+
+        if (!telefoneRegex.test(telefone)) {
+
+            alert("Digite o telefone no formato (00) 00000-0000!");
+            return;
+
+        }
+
+        // Cria o objeto do usuário com os dados do formulário
+        const usuario = {
+
+            nome: nome,
+            email: email,
+            cpf: cpf,
+            telefone: telefone,
+            cargo: document.querySelector("#cargo").value,
+            turno: document.querySelector("#turno").value
+
+        };
+
+        // SALVA NO NAVEGADOR
+        localStorage.setItem(
+            "usuarioSmartControl",
+            JSON.stringify(usuario)
+        );
+
+        alert(`Cadastro realizado com sucesso, ${nome}!`);
+
+        formCadastro.reset();
+
+        window.location.href = "dashboard.html";
+
+    });
+
+}
+
+
+// Máscaras de entrada para CPF e telefone usando jQuery Mask Plugin
+if (typeof $ !== "undefined") {
+
+    $(document).ready(function () {
+
+        $("#cpf").mask("000.000.000-00");
+
+        $("#telefone").mask("(00) 00000-0000");
 
     });
 

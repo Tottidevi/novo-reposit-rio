@@ -29,7 +29,7 @@
         <li><a href="dashboard.html">Dashboard</a></li>
         <li><a href="cadastro.html">Cadastrar</a></li>
         <li><a href="index.html">Sair</a></li>
-        <li><a href="#">Ajuda</a></li>
+        <li><a href="suporte.html">Ajuda</a></li>
         <li><a href="#">Informações</a></li>
 
           <li>
@@ -98,6 +98,74 @@
         <p id="turnoUsuario"></p>
 
     </section>
+
+    <section class="dispositivos">
+
+    <h2>Gerenciamento de Dispositivos</h2>
+
+    <form id="formDispositivo">
+
+        <div>
+            <label for="nomeDispositivo">Nome do dispositivo:</label>
+            <input
+                type="text"
+                id="nomeDispositivo"
+                placeholder="Ex: Sensor Temperatura"
+                required
+            >
+        </div>
+
+        <div>
+            <label for="tipoDispositivo">Tipo:</label>
+            <select id="tipoDispositivo" required>
+                <option value="">Selecione</option>
+                <option value="Sensor">Sensor</option>
+                <option value="Câmera">Câmera</option>
+                <option value="Controlador">Controlador</option>
+                <option value="Motor">Motor</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="ipDispositivo">Endereço IP:</label>
+            <input
+                type="text"
+                id="ipDispositivo"
+                placeholder="192.168.0.100"
+                required
+            >
+        </div>
+
+        <div>
+            <label for="statusDispositivo">Status:</label>
+            <select id="statusDispositivo" required>
+                <option value="">Selecione</option>
+                <option value="Ativo">Ativo</option>
+                <option value="Inativo">Inativo</option>
+                <option value="Alerta">Alerta</option>
+            </select>
+        </div>
+
+        <button type="submit">
+            Cadastrar dispositivo
+        </button>
+
+    </form>
+
+</section>
+
+
+<section class="lista-dispositivos">
+
+    <h2>Dispositivos cadastrados</h2>
+
+    <div id="listaDispositivos">
+
+        <p>Nenhum dispositivo cadastrado.</p>
+
+    </div>
+
+</section>
 
         <div class="area-busca">
             <label for="campoBusca">Buscar usuário:</label>
